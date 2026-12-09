@@ -63,7 +63,8 @@ clean_chunk = cleaner.push(dev.read())                      # 約 0.3〜0.5 秒�
 ```
 
 モデルは `blink_direct` / `blink_residual` / `eogemg_direct` / `eogemg_residual` の 4 種です。
-**同梱のモデルは旧バージョンで、修正版を準備中です。** 除去後の信号は、除去前と見比べて使ってください。
+**モデルは開発中のプロトタイプです**（同梱の重みは旧バージョンで、修正版を準備中）。除去後の信号は、除去前と見比べて使ってください。
+モデルの説明と限界は [`models/artifact-removal`](../models/artifact-removal) にあります。
 とくに δ・θ 帯（ゆっくりした成分）は除去の影響を受けます。
 
 ### 周波数解析

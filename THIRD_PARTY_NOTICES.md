@@ -7,8 +7,8 @@ eogemg_direct, eogemg_residual) are trained weights of 1-D U-Net models,
 converted to NumPy format. They are covered by this repository's MIT License
 (see `LICENSE`).
 
-The bundled weights are an older version of the models; a revised version is in
-preparation and will replace them.
+The models are a prototype under development: the bundled weights are an older
+version, and a revised version is in preparation. See `models/artifact-removal/`.
 
 The models were trained on the EEGdenoiseNet benchmark dataset (MIT License):
 

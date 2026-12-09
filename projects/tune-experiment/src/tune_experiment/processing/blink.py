@@ -1,7 +1,8 @@
 """Artifact removal with pre-trained networks (numpy only, no PyTorch).
 
-NOTE: the bundled weights are an older version of the models; a revised version
-is in preparation and will replace them. Treat the cleaned signal accordingly
+NOTE: the models are a prototype under development. The bundled weights are an
+older version; a revised version is in preparation and will replace them
+(see models/artifact-removal/ at the top of the repository). Treat the cleaned signal accordingly
 and compare it with the uncleaned one (the app shows both).
 
 The networks were trained on EEGdenoiseNet (Zhang et al. 2021). All share one
