@@ -1,0 +1,66 @@
+# 食品官能評価の例: 食品A・食品B・食品なし を各10回、ブロックごとにランダムな順で。
+# 1試行 = 事前安静 → 試食 → 事後安静 → 主観評価。
+# このファイルを書き換えるか、アプリの「プロトコルを編集」から変更できます。
+
+name: 食品A・B・なしの比較（各10回）
+description: 事前安静 → 試食 → 事後安静。試行ごとにおいしさを評価。
+
+conditions:            # 条件（id は記録用の短い名前、label は画面に出る名前）
+  - id: A
+    label: 食品A
+  - id: B
+    label: 食品B
+  - id: none
+    label: 水
+    instructions:      # 条件ごとに指示文を差し替えることもできます
+      during: 水を口に含んでください。噛まずに、そのまま静かにしてください。
+
+repetitions: 10        # 各条件の繰り返し回数（試行数 = 条件数 × 回数）
+order: block_random    # block_random / random / fixed / sequential
+max_repeat: 2          # random のとき同じ条件が続く最大回数
+seed: null             # 乱数シード（null = 毎回変わる。使った値は記録に残ります）
+sounds: true           # フェーズの切り替わりで合図音
+
+phases:                # 1試行の流れ。{label} は条件名に置き換わります
+  - id: pre
+    label: 事前安静
+    duration: 30       # 秒
+    instruction: 目を閉じて、楽にしてください。
+  - id: during
+    label: 試食
+    duration: 20
+    instruction: "{label}を口に含んでください。噛まずに、そのまま静かにしてください。"
+  - id: post
+    label: 事後安静
+    duration: 30
+    instruction: 飲み込んで、目を閉じて楽にしてください。
+
+after_trial:
+  ratings:             # 試行ごとの主観評価（なければ空にする: ratings: []）
+    - id: liking
+      question: おいしさ
+      type: vas        # vas = 0〜100 のスライダー / likert = 段階評価
+      min_label: まったくおいしくない
+      max_label: とてもおいしい
+    - id: intensity
+      question: 味の強さ
+      type: likert
+      points: 7
+      min_label: とても弱い
+      max_label: とても強い
+  wait: key            # key = 「次へ」を押すまで待つ / 数字 = その秒数で自動的に次へ
+  message: 口をすすいで、準備ができたら「次へ」を押してください。
+
+analysis:
+  baseline: pre        # この区間の平均を基準に dB 変化で表示
+  freq_min: 1
+  freq_max: 40
+  bands:
+    delta: [1, 4]
+    theta: [4, 8]
+    alpha: [8, 13]
+    beta: [13, 30]
+  focus_band: alpha    # 時間推移の折れ線に使う帯域
+  blink_removal: true  # TUNE の瞬き除去モデルを使う
+  notch: [50, 60]      # 電源ノイズ除去 (Hz)
+  reject_k: 8          # 体動区間の除外の厳しさ（小さいほど厳しい。0 で無効）

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tune-experiment"
+version = "0.1.0"
+description = "Open-source experiment & analysis software for the TUNE single-channel EEG device (sensory evaluation and other block designs)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "DERIGINO Inc." }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "matplotlib>=3.7",
+  "pyyaml>=6",
+  "bleak>=0.22",
+  "PySide6>=6.5",
+  "pyqtgraph>=0.13",
+  "imageio-ffmpeg>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/deriba-dg/DG_OPEN"
+Documentation = "https://github.com/deriba-dg/DG_OPEN/blob/main/docs/writing-your-own-code.md"
+
+[project.optional-dependencies]
+mne = ["mne>=1.5"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tune-experiment = "tune_experiment.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tune_experiment = ["resources/models/*.npz", "protocols/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

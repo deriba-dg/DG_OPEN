@@ -1,0 +1,48 @@
+# 映像視聴比較: 映像A と 映像B を 5 秒ずつ見る。前後は開眼安静 5 秒。各 2 回（15 秒 × 2 回 × 2 条件 = 60 秒）。
+#
+# 映像ファイルはリポジトリには含まれません。examples/video_comparison/ に A.ogv と B.webm を置いてください
+# （入手方法は examples/video_comparison/README.md）。別の映像を使うときは、アプリの
+# 「編集…」→「メディア」タブでファイルを選び直せます。
+
+name: 映像視聴比較（A・B 各2回）
+description: 開眼安静 5 秒 → 視聴 5 秒 → 開眼安静 5 秒。映像A（自然）と映像B（都会）を各 2 回。
+
+conditions:
+  - id: A
+    label: 映像A（自然）
+    media:
+      watch: ../../../examples/video_comparison/A.ogv     # このファイルのフォルダからの相対パス
+  - id: B
+    label: 映像B（都会）
+    media:
+      watch: ../../../examples/video_comparison/B.webm
+
+repetitions: 2
+order: block_random
+sounds: true
+
+phases:
+  - id: pre
+    label: 事前安静（開眼）
+    duration: 5
+    instruction: 目を開けたまま、画面の中央を見て楽にしてください。
+  - id: watch
+    label: 視聴
+    duration: 5          # 映像の冒頭 5 秒で再生を止めます
+    instruction: 映像を見てください。
+    beep: false          # 映像の開始に合図音を重ねない
+    # markers: [[2.5, 出来事]]   # 映像の中の出来事の時刻（フェーズ開始からの秒数）。結果の図に縦線で出ます
+  - id: post
+    label: 事後安静（開眼）
+    duration: 5
+    instruction: 目を開けたまま、画面の中央を見て楽にしてください。
+
+after_trial:
+  ratings: []            # 主観評価なし
+  wait: 1                # 1 秒おいて自動的に次の試行へ
+  message: そのままお待ちください。
+
+analysis:
+  baseline: pre
+  focus_band: alpha
+  blink_removal: true

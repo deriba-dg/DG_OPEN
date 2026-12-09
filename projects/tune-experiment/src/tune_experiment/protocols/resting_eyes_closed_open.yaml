@@ -1,0 +1,30 @@
+# 閉眼安静と開眼安静を交互に（脳波の基本確認・デモ用）
+name: 閉眼／開眼 安静（各5回）
+description: 1試行 = 閉眼 30 秒 → 開眼 30 秒。条件は 1 つ。
+
+conditions:
+  - id: rest
+    label: 安静
+
+repetitions: 5
+order: fixed
+sounds: true
+
+phases:
+  - id: closed
+    label: 閉眼
+    duration: 30
+    instruction: 目を閉じてください。
+  - id: open
+    label: 開眼
+    duration: 30
+    instruction: 目を開けて、画面の点を見てください。
+
+after_trial:
+  ratings: []
+  wait: 3
+  message: 少し休みます
+
+analysis:
+  baseline: open
+  focus_band: alpha

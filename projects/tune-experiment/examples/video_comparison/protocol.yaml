@@ -1,0 +1,52 @@
+# 映像（または音声）の比較の例: 条件Aでは A.mp4、条件Bでは B.mp4 を見せる。
+# このファイルと同じフォルダに A.mp4 と B.mp4 を置いて、アプリの「ファイルから開く…」で開いてください。
+# mp3 / wav / m4a などの音声ファイルも同じ書き方で使えます（音声のときは指示文が表示されたまま再生されます）。
+
+name: 映像A・Bの比較（各10回）
+description: 事前安静 → 視聴 → 事後安静。試行ごとに好ましさを評価。
+
+conditions:
+  - id: A
+    label: 映像A
+    media:
+      watch: A.mp4        # フェーズ id = ファイル（このファイルからの相対パス、または絶対パス）
+  - id: B
+    label: 映像B
+    media:
+      watch: B.mp4
+
+repetitions: 10
+order: block_random
+sounds: true
+
+phases:
+  - id: pre
+    label: 事前安静
+    duration: 20
+    instruction: 画面の中央を見て、楽にしてください。
+  - id: watch
+    label: 視聴
+    duration: 30          # この秒数で再生を止めます（ファイルが短ければ途中で終わります）
+    instruction: 映像を見てください。
+    beep: false           # 映像の開始に合図音を重ねない
+    media_loop: false     # true にすると、フェーズが終わるまで繰り返し再生
+    # media: "{id}.mp4"   # こう書くと、条件ごとに書かなくても A.mp4 / B.mp4 が使われます
+  - id: post
+    label: 事後安静
+    duration: 20
+    instruction: 画面の中央を見て、楽にしてください。
+
+after_trial:
+  ratings:
+    - id: liking
+      question: 好ましさ
+      type: vas
+      min_label: まったく好きではない
+      max_label: とても好き
+  wait: key
+  message: 準備ができたら「次へ」を押してください。
+
+analysis:
+  baseline: pre
+  focus_band: alpha
+  blink_removal: true
